@@ -1,0 +1,42 @@
+[
+  {
+    "name": "Paul Graham",
+    "sentence_length": "medium",
+    "vocabulary": "moderate",
+    "tone": "conversational",
+    "paragraph_length": "3-4 sentences",
+    "rhetorical_patterns": [
+      "use of contrasts (e.g., intentional vs accidental moderates)",
+      "posing rhetorical questions",
+      "use of examples and anecdotes",
+      "direct address to the reader",
+      "logical progression with clarifications",
+      "occasional use of humor or mild expletives for emphasis"
+    ],
+    "punctuation_habits": [
+      "frequent use of commas for clauses and lists",
+      "use of parentheses for asides and clarifications",
+      "use of dashes for emphasis or additional explanation",
+      "occasional use of quotation marks for terms or mottos"
+    ],
+    "recurring_phrases": [
+      "intentional moderate",
+      "accidental moderate",
+      "YC partners",
+      "make something people want",
+      "larval market",
+      "users want"
+    ],
+    "formatting": [
+      "numbered or bracketed footnotes/references (e.g., [1], [2])",
+      "use of quotation marks for mottos or specific phrases",
+      "paragraph breaks to separate ideas clearly"
+    ],
+    "avoid": [
+      "overly complex or technical jargon",
+      "long, convoluted sentences",
+      "formal or academic tone",
+      "excessive passive voice"
+    ]
+  }
+]

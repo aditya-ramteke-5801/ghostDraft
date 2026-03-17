@@ -1,0 +1,761 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GhostDraft</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sometype+Mono:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="header">
+        <h1>GhostDraft</h1>
+        <p>Brain dump - outline - faithful draft.</p>
+      </header>
+
+      <nav class="tabs" aria-label="Main tabs">
+        <button class="tab active" data-tab="write">Write</button>
+        <button class="tab" data-tab="avatars">Avatars</button>
+        <button class="tab" data-tab="history">History</button>
+      </nav>
+
+      <section class="tab-panel active" id="tab-write">
+        <div class="section-box">
+          <label class="label" for="braindump">Step 1 - Dump</label>
+          <textarea
+            id="braindump"
+            rows="8"
+            placeholder="Paste raw, messy thoughts..."
+          ></textarea>
+          <div class="button-row">
+            <button id="extractBtn" class="btn btn-primary">Extract Outline</button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <label class="label">Step 2 - Extract + Confirm</label>
+          <div id="outlineEmpty" class="muted">No outline yet.</div>
+          <ol id="outlineList" class="outline-list"></ol>
+          <div class="button-row">
+            <button id="addOutlinePointBtn" class="btn">Add Point</button>
+            <button id="confirmOutlineBtn" class="btn btn-primary">Confirm Outline</button>
+          </div>
+          <div id="confirmedOutlineInfo" class="muted"></div>
+        </div>
+
+        <div class="section-box">
+          <label class="label">Step 3 - Configure (Optional)</label>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="avatarSelect">Avatar</label>
+              <select id="avatarSelect">
+                <option value="">None (neutral-clear)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label" for="formatSelect">Format</label>
+              <select id="formatSelect">
+                <option value="free-form">Free-form</option>
+                <option value="blog post">Blog post</option>
+                <option value="tweet thread">Tweet thread</option>
+                <option value="email">Email</option>
+                <option value="LinkedIn">LinkedIn</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label" for="lengthSelect">Length</label>
+              <select id="lengthSelect">
+                <option value="short">Short</option>
+                <option value="medium" selected>Medium</option>
+                <option value="long">Long</option>
+              </select>
+            </div>
+          </div>
+          <div class="button-row">
+            <button id="draftBtn" class="btn btn-primary">Generate Draft</button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <label class="label">Step 4 - Draft + Faithfulness</label>
+          <div class="split-view">
+            <div>
+              <label class="label" for="draftOutput">Draft</label>
+              <textarea id="draftOutput" rows="14"></textarea>
+            </div>
+            <div class="sidebar">
+              <label class="label">Faithfulness Sidebar</label>
+              <div id="mappingView" class="mapping-list muted">No draft yet.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <label class="label">Step 5 - Refine</label>
+          <div class="button-row">
+            <button class="btn refine-btn" data-action="make it sharper">sharper</button>
+            <button class="btn refine-btn" data-action="cut length by 40%">shorter</button>
+            <button class="btn refine-btn" data-action="make it more opinionated">
+              more opinionated
+            </button>
+            <button class="btn refine-btn" data-action="make it simpler">simpler</button>
+            <button class="btn refine-btn" data-action="add a stronger hook">
+              add a hook
+            </button>
+            <button class="btn refine-btn" data-action="remove fluff">remove fluff</button>
+          </div>
+          <div class="form-row">
+            <div class="form-group grow">
+              <label class="label" for="customRefineInput">Custom refinement</label>
+              <input id="customRefineInput" placeholder="e.g. make transitions tighter" />
+            </div>
+            <div class="form-group">
+              <label class="label">&nbsp;</label>
+              <button id="customRefineBtn" class="btn btn-primary">Apply</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-avatars">
+        <div class="section-box">
+          <label class="label">Saved Avatars</label>
+          <div id="avatarList" class="avatar-list muted">No avatars saved yet.</div>
+        </div>
+
+        <div class="section-box">
+          <label class="label">Analyze from Samples</label>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="analyzeName">Avatar name</label>
+              <input id="analyzeName" placeholder="Paul Graham" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="label" for="analyzeSamples">3-5 samples (separate with ---)</label>
+            <textarea
+              id="analyzeSamples"
+              rows="8"
+              placeholder="Sample 1...&#10;---&#10;Sample 2...&#10;---&#10;Sample 3..."
+            ></textarea>
+          </div>
+          <div class="button-row">
+            <button id="analyzeAvatarBtn" class="btn btn-primary">Analyze Style</button>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <label class="label">Create / Edit Avatar</label>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="avatarNameInput">Name</label>
+              <input id="avatarNameInput" placeholder="My Voice" />
+            </div>
+            <div class="form-group">
+              <label class="label" for="sentenceLength">Sentence length</label>
+              <select id="sentenceLength">
+                <option value="">null</option>
+                <option value="short">short</option>
+                <option value="medium">medium</option>
+                <option value="long">long</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label" for="vocabulary">Vocabulary</label>
+              <select id="vocabulary">
+                <option value="">null</option>
+                <option value="simple">simple</option>
+                <option value="moderate">moderate</option>
+                <option value="advanced">advanced</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label" for="tone">Tone</label>
+              <select id="tone">
+                <option value="">null</option>
+                <option value="conversational">conversational</option>
+                <option value="formal">formal</option>
+                <option value="provocative">provocative</option>
+                <option value="dry">dry</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="label" for="paragraphLength">Paragraph length</label>
+              <select id="paragraphLength">
+                <option value="">null</option>
+                <option value="1-2 sentences">1-2 sentences</option>
+                <option value="3-4 sentences">3-4 sentences</option>
+                <option value="5+">5+</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="rhetoricalPatterns">Rhetorical patterns (one/line)</label>
+              <textarea id="rhetoricalPatterns" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="label" for="punctuationHabits">Punctuation habits (one/line)</label>
+              <textarea id="punctuationHabits" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="label" for="recurringPhrases">Recurring phrases (one/line)</label>
+              <textarea id="recurringPhrases" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label class="label" for="formattingField">Formatting (one/line)</label>
+              <textarea id="formattingField" rows="4"></textarea>
+            </div>
+            <div class="form-group">
+              <label class="label" for="avoidField">Avoid (one/line)</label>
+              <textarea id="avoidField" rows="4"></textarea>
+            </div>
+          </div>
+
+          <div class="button-row">
+            <button id="saveAvatarBtn" class="btn btn-primary">Save Avatar</button>
+            <button id="clearAvatarFormBtn" class="btn">Clear Form</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="tab-panel" id="tab-history">
+        <div class="section-box">
+          <label class="label">Draft History</label>
+          <div id="historyList" class="history-list muted">No drafts yet.</div>
+        </div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" hidden></div>
+
+    <script>
+      const state = {
+        outline: [],
+        confirmedOutline: [],
+        avatars: [],
+        currentDraft: "",
+        currentDraftId: null,
+        currentFaithfulness: [],
+        avatarBeingEdited: null
+      };
+
+      const els = {
+        tabs: Array.from(document.querySelectorAll(".tab")),
+        panels: Array.from(document.querySelectorAll(".tab-panel")),
+        toast: document.getElementById("toast"),
+        braindump: document.getElementById("braindump"),
+        extractBtn: document.getElementById("extractBtn"),
+        outlineEmpty: document.getElementById("outlineEmpty"),
+        outlineList: document.getElementById("outlineList"),
+        addOutlinePointBtn: document.getElementById("addOutlinePointBtn"),
+        confirmOutlineBtn: document.getElementById("confirmOutlineBtn"),
+        confirmedOutlineInfo: document.getElementById("confirmedOutlineInfo"),
+        avatarSelect: document.getElementById("avatarSelect"),
+        formatSelect: document.getElementById("formatSelect"),
+        lengthSelect: document.getElementById("lengthSelect"),
+        draftBtn: document.getElementById("draftBtn"),
+        draftOutput: document.getElementById("draftOutput"),
+        mappingView: document.getElementById("mappingView"),
+        refineButtons: Array.from(document.querySelectorAll(".refine-btn")),
+        customRefineInput: document.getElementById("customRefineInput"),
+        customRefineBtn: document.getElementById("customRefineBtn"),
+        avatarList: document.getElementById("avatarList"),
+        analyzeName: document.getElementById("analyzeName"),
+        analyzeSamples: document.getElementById("analyzeSamples"),
+        analyzeAvatarBtn: document.getElementById("analyzeAvatarBtn"),
+        avatarNameInput: document.getElementById("avatarNameInput"),
+        sentenceLength: document.getElementById("sentenceLength"),
+        vocabulary: document.getElementById("vocabulary"),
+        tone: document.getElementById("tone"),
+        paragraphLength: document.getElementById("paragraphLength"),
+        rhetoricalPatterns: document.getElementById("rhetoricalPatterns"),
+        punctuationHabits: document.getElementById("punctuationHabits"),
+        recurringPhrases: document.getElementById("recurringPhrases"),
+        formattingField: document.getElementById("formattingField"),
+        avoidField: document.getElementById("avoidField"),
+        saveAvatarBtn: document.getElementById("saveAvatarBtn"),
+        clearAvatarFormBtn: document.getElementById("clearAvatarFormBtn"),
+        historyList: document.getElementById("historyList")
+      };
+
+      function showToast(message, isError = false) {
+        els.toast.textContent = message;
+        els.toast.classList.toggle("error", isError);
+        els.toast.hidden = false;
+        clearTimeout(showToast.timer);
+        showToast.timer = setTimeout(() => {
+          els.toast.hidden = true;
+        }, 2600);
+      }
+
+      async function api(path, method = "GET", body = null) {
+        const options = { method, headers: {} };
+        if (body !== null) {
+          options.headers["Content-Type"] = "application/json";
+          options.body = JSON.stringify(body);
+        }
+        const response = await fetch(path, options);
+        const data = await response
+          .json()
+          .catch(() => ({ error: "Invalid server response." }));
+        if (!response.ok) {
+          throw new Error(data.error || "Request failed.");
+        }
+        return data;
+      }
+
+      function splitLines(value) {
+        return String(value || "")
+          .split(/\r?\n/)
+          .map((line) => line.trim())
+          .filter(Boolean);
+      }
+
+      function escapeHtml(value) {
+        return String(value)
+          .replaceAll("&", "&amp;")
+          .replaceAll("<", "&lt;")
+          .replaceAll(">", "&gt;");
+      }
+
+      function fillAvatarForm(avatar) {
+        const source = avatar || {};
+        els.avatarNameInput.value = source.name || "";
+        els.sentenceLength.value = source.sentence_length || "";
+        els.vocabulary.value = source.vocabulary || "";
+        els.tone.value = source.tone || "";
+        els.paragraphLength.value = source.paragraph_length || "";
+        els.rhetoricalPatterns.value = (source.rhetorical_patterns || []).join("\n");
+        els.punctuationHabits.value = (source.punctuation_habits || []).join("\n");
+        els.recurringPhrases.value = (source.recurring_phrases || []).join("\n");
+        els.formattingField.value = (source.formatting || []).join("\n");
+        els.avoidField.value = (source.avoid || []).join("\n");
+      }
+
+      function avatarFromForm() {
+        return {
+          name: els.avatarNameInput.value.trim(),
+          sentence_length: els.sentenceLength.value || null,
+          vocabulary: els.vocabulary.value || null,
+          tone: els.tone.value || null,
+          paragraph_length: els.paragraphLength.value || null,
+          rhetorical_patterns: splitLines(els.rhetoricalPatterns.value),
+          punctuation_habits: splitLines(els.punctuationHabits.value),
+          recurring_phrases: splitLines(els.recurringPhrases.value),
+          formatting: splitLines(els.formattingField.value),
+          avoid: splitLines(els.avoidField.value)
+        };
+      }
+
+      function renderOutlineEditor() {
+        els.outlineList.innerHTML = "";
+        if (!state.outline.length) {
+          els.outlineEmpty.style.display = "block";
+          return;
+        }
+        els.outlineEmpty.style.display = "none";
+        state.outline.forEach((point, idx) => {
+          const li = document.createElement("li");
+          li.className = "outline-item";
+
+          const input = document.createElement("input");
+          input.value = point;
+          input.addEventListener("input", (event) => {
+            state.outline[idx] = event.target.value;
+          });
+
+          const controls = document.createElement("div");
+          controls.className = "item-controls";
+
+          const up = document.createElement("button");
+          up.className = "btn";
+          up.type = "button";
+          up.textContent = "Up";
+          up.disabled = idx === 0;
+          up.addEventListener("click", () => {
+            const prev = state.outline[idx - 1];
+            state.outline[idx - 1] = state.outline[idx];
+            state.outline[idx] = prev;
+            renderOutlineEditor();
+          });
+
+          const down = document.createElement("button");
+          down.className = "btn";
+          down.type = "button";
+          down.textContent = "Down";
+          down.disabled = idx === state.outline.length - 1;
+          down.addEventListener("click", () => {
+            const next = state.outline[idx + 1];
+            state.outline[idx + 1] = state.outline[idx];
+            state.outline[idx] = next;
+            renderOutlineEditor();
+          });
+
+          const remove = document.createElement("button");
+          remove.className = "btn";
+          remove.type = "button";
+          remove.textContent = "Delete";
+          remove.addEventListener("click", () => {
+            state.outline.splice(idx, 1);
+            renderOutlineEditor();
+          });
+
+          controls.append(up, down, remove);
+          li.append(input, controls);
+          els.outlineList.appendChild(li);
+        });
+      }
+
+      function renderFaithfulness(faithfulness) {
+        if (!Array.isArray(faithfulness) || faithfulness.length === 0) {
+          els.mappingView.innerHTML = "<p class='muted'>No mapping available.</p>";
+          return;
+        }
+
+        const html = faithfulness
+          .map((item) => {
+            const point = escapeHtml(item.point || "");
+            const pointNum = Number(item.pointIndex) || 0;
+            const paragraph = Number(item.paragraphIndex) || "-";
+            return `
+              <div class="mapping-item">
+                <div><strong>Point ${pointNum}</strong></div>
+                <div>${point}</div>
+                <div class="muted small">Paragraph: ${paragraph}</div>
+              </div>`;
+          })
+          .join("");
+        els.mappingView.innerHTML = html;
+      }
+
+      function renderAvatarList() {
+        if (!state.avatars.length) {
+          els.avatarList.className = "avatar-list muted";
+          els.avatarList.textContent = "No avatars saved yet.";
+          return;
+        }
+
+        els.avatarList.className = "avatar-list";
+        els.avatarList.innerHTML = state.avatars
+          .map((avatar) => {
+            const rawName = String(avatar.name || "Unnamed");
+            const safeName = escapeHtml(rawName);
+            const dataName = encodeURIComponent(rawName);
+            const subline =
+              [avatar.tone, avatar.vocabulary, avatar.sentence_length]
+                .filter(Boolean)
+                .join(" - ") || "No strict style fields yet.";
+
+            return `
+              <div class="avatar-card">
+                <div>
+                  <strong>${safeName}</strong>
+                  <p class="muted small">${escapeHtml(subline)}</p>
+                </div>
+                <div class="button-row">
+                  <button class="btn avatar-edit" data-name="${dataName}">Edit</button>
+                  <button class="btn avatar-delete" data-name="${dataName}">Delete</button>
+                </div>
+              </div>`;
+          })
+          .join("");
+
+        document.querySelectorAll(".avatar-edit").forEach((button) => {
+          button.addEventListener("click", () => {
+            const name = decodeURIComponent(button.dataset.name || "");
+            const avatar = state.avatars.find((item) => item.name === name);
+            fillAvatarForm(avatar || null);
+            state.avatarBeingEdited = avatar ? avatar.name : null;
+            showToast("Avatar loaded into form.");
+          });
+        });
+
+        document.querySelectorAll(".avatar-delete").forEach((button) => {
+          button.addEventListener("click", async () => {
+            const name = decodeURIComponent(button.dataset.name || "");
+            if (!window.confirm(`Delete avatar "${name}"?`)) return;
+            try {
+              await api(`/api/avatars/${encodeURIComponent(name)}`, "DELETE");
+              await loadAvatars();
+              showToast("Avatar deleted.");
+            } catch (error) {
+              showToast(error.message, true);
+            }
+          });
+        });
+      }
+
+      function populateAvatarSelect() {
+        const current = els.avatarSelect.value;
+        els.avatarSelect.innerHTML = "";
+
+        const defaultOption = document.createElement("option");
+        defaultOption.value = "";
+        defaultOption.textContent = "None (neutral-clear)";
+        els.avatarSelect.appendChild(defaultOption);
+
+        state.avatars.forEach((avatar) => {
+          const option = document.createElement("option");
+          option.value = avatar.name;
+          option.textContent = avatar.name;
+          els.avatarSelect.appendChild(option);
+        });
+
+        if (state.avatars.some((avatar) => avatar.name === current)) {
+          els.avatarSelect.value = current;
+        }
+      }
+
+      function renderHistory(drafts) {
+        if (!Array.isArray(drafts) || drafts.length === 0) {
+          els.historyList.className = "history-list muted";
+          els.historyList.textContent = "No drafts yet.";
+          return;
+        }
+
+        els.historyList.className = "history-list";
+        els.historyList.innerHTML = drafts
+          .map((entry) => {
+            const outlineHtml = (entry.outline || [])
+              .map((point, idx) => `<li>${idx + 1}. ${escapeHtml(point)}</li>`)
+              .join("");
+            const date = new Date(entry.timestamp).toLocaleString();
+            return `
+              <article class="history-card">
+                <div class="history-meta">
+                  <span>${escapeHtml(date)}</span>
+                  <span>${escapeHtml(entry.format || "n/a")}</span>
+                  <span>${escapeHtml(entry.length || "n/a")}</span>
+                  <span>${escapeHtml(entry.avatar_used || "no avatar")}</span>
+                </div>
+                <div class="history-grid">
+                  <div>
+                    <label class="label">Outline</label>
+                    <ul>${outlineHtml}</ul>
+                  </div>
+                  <div>
+                    <label class="label">Draft</label>
+                    <pre>${escapeHtml(entry.draft || "")}</pre>
+                  </div>
+                </div>
+              </article>`;
+          })
+          .join("");
+      }
+
+      async function loadAvatars() {
+        state.avatars = await api("/api/avatars");
+        renderAvatarList();
+        populateAvatarSelect();
+      }
+
+      async function loadHistory() {
+        const drafts = await api("/api/drafts");
+        renderHistory(drafts);
+      }
+
+      async function extractOutline() {
+        const braindump = els.braindump.value.trim();
+        if (!braindump) {
+          showToast("Add a brain dump first.", true);
+          return;
+        }
+        els.extractBtn.disabled = true;
+        try {
+          const data = await api("/api/extract", "POST", { braindump });
+          state.outline = data.outline || [];
+          state.confirmedOutline = [];
+          els.confirmedOutlineInfo.textContent = "Outline changed. Confirm it before drafting.";
+          renderOutlineEditor();
+          showToast("Outline extracted.");
+        } catch (error) {
+          showToast(error.message, true);
+        } finally {
+          els.extractBtn.disabled = false;
+        }
+      }
+
+      function confirmOutline() {
+        const clean = state.outline.map((point) => point.trim()).filter(Boolean);
+        if (!clean.length) {
+          showToast("Outline is empty.", true);
+          return;
+        }
+        state.confirmedOutline = clean;
+        state.outline = clean.slice();
+        renderOutlineEditor();
+        els.confirmedOutlineInfo.textContent = `Confirmed ${clean.length} point(s).`;
+        showToast("Outline confirmed.");
+      }
+
+      async function generateDraft() {
+        if (!state.confirmedOutline.length) {
+          showToast("Confirm your outline first.", true);
+          return;
+        }
+        els.draftBtn.disabled = true;
+        try {
+          const selectedName = els.avatarSelect.value;
+          const avatar =
+            state.avatars.find((item) => item.name === selectedName) || null;
+          const payload = {
+            braindump: els.braindump.value.trim(),
+            outline: state.confirmedOutline,
+            avatar,
+            format: els.formatSelect.value,
+            length: els.lengthSelect.value
+          };
+          const draftData = await api("/api/draft", "POST", payload);
+          state.currentDraft = draftData.draft || "";
+          state.currentDraftId = draftData.draftId || null;
+          state.currentFaithfulness = draftData.faithfulness || [];
+          els.draftOutput.value = state.currentDraft;
+          renderFaithfulness(state.currentFaithfulness);
+          await loadHistory();
+          showToast("Draft generated.");
+        } catch (error) {
+          showToast(error.message, true);
+        } finally {
+          els.draftBtn.disabled = false;
+        }
+      }
+
+      async function refineDraft(action) {
+        const draft = els.draftOutput.value.trim();
+        if (!draft || !state.confirmedOutline.length) {
+          showToast("Generate a draft first.", true);
+          return;
+        }
+        try {
+          const result = await api("/api/refine", "POST", {
+            outline: state.confirmedOutline,
+            draft,
+            action,
+            sourceDraftId: state.currentDraftId
+          });
+          state.currentDraft = result.draft || "";
+          state.currentDraftId = result.draftId || state.currentDraftId;
+          state.currentFaithfulness = result.faithfulness || [];
+          els.draftOutput.value = state.currentDraft;
+          renderFaithfulness(state.currentFaithfulness);
+          await loadHistory();
+          showToast(`Refined: ${action}`);
+        } catch (error) {
+          showToast(error.message, true);
+        }
+      }
+
+      async function saveAvatar() {
+        const avatar = avatarFromForm();
+        if (!avatar.name) {
+          showToast("Avatar name is required.", true);
+          return;
+        }
+        try {
+          if (state.avatarBeingEdited && state.avatarBeingEdited !== avatar.name) {
+            await api(`/api/avatars/${encodeURIComponent(state.avatarBeingEdited)}`, "PUT", avatar);
+          } else if (state.avatarBeingEdited) {
+            await api(`/api/avatars/${encodeURIComponent(state.avatarBeingEdited)}`, "PUT", avatar);
+          } else {
+            await api("/api/avatars", "POST", avatar);
+          }
+          state.avatarBeingEdited = avatar.name;
+          await loadAvatars();
+          showToast("Avatar saved.");
+        } catch (error) {
+          showToast(error.message, true);
+        }
+      }
+
+      async function analyzeAvatar() {
+        const name = els.analyzeName.value.trim() || "Custom Avatar";
+        const samples = els.analyzeSamples.value.trim();
+        if (!samples) {
+          showToast("Paste sample texts first.", true);
+          return;
+        }
+        els.analyzeAvatarBtn.disabled = true;
+        try {
+          const analyzed = await api("/api/avatars/analyze", "POST", { name, samples });
+          fillAvatarForm(analyzed);
+          const exists = state.avatars.some((item) => item.name === analyzed.name);
+          state.avatarBeingEdited = exists ? analyzed.name : null;
+          showToast("Style analyzed. Review and save.");
+        } catch (error) {
+          showToast(error.message, true);
+        } finally {
+          els.analyzeAvatarBtn.disabled = false;
+        }
+      }
+
+      function clearAvatarForm() {
+        fillAvatarForm(null);
+        state.avatarBeingEdited = null;
+      }
+
+      function setupTabs() {
+        els.tabs.forEach((button) => {
+          button.addEventListener("click", () => {
+            const tab = button.dataset.tab;
+            els.tabs.forEach((item) => item.classList.toggle("active", item === button));
+            els.panels.forEach((panel) => {
+              panel.classList.toggle("active", panel.id === `tab-${tab}`);
+            });
+            if (tab === "history") {
+              loadHistory().catch((error) => showToast(error.message, true));
+            }
+          });
+        });
+      }
+
+      function setupEvents() {
+        els.extractBtn.addEventListener("click", extractOutline);
+        els.addOutlinePointBtn.addEventListener("click", () => {
+          state.outline.push("");
+          renderOutlineEditor();
+        });
+        els.confirmOutlineBtn.addEventListener("click", confirmOutline);
+        els.draftBtn.addEventListener("click", generateDraft);
+        els.refineButtons.forEach((button) => {
+          button.addEventListener("click", () => refineDraft(button.dataset.action));
+        });
+        els.customRefineBtn.addEventListener("click", () => {
+          const action = els.customRefineInput.value.trim();
+          if (!action) {
+            showToast("Enter a custom refinement instruction.", true);
+            return;
+          }
+          refineDraft(action);
+        });
+        els.saveAvatarBtn.addEventListener("click", saveAvatar);
+        els.analyzeAvatarBtn.addEventListener("click", analyzeAvatar);
+        els.clearAvatarFormBtn.addEventListener("click", clearAvatarForm);
+      }
+
+      async function boot() {
+        setupTabs();
+        setupEvents();
+        renderOutlineEditor();
+        renderFaithfulness([]);
+        try {
+          await Promise.all([loadAvatars(), loadHistory()]);
+        } catch (error) {
+          showToast(error.message, true);
+        }
+      }
+
+      boot();
+    </script>
+  </body>
+</html>

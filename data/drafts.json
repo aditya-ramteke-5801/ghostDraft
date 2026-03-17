@@ -1,0 +1,211 @@
+[
+  {
+    "id": "fbadf231-a5dc-4622-82d2-79a4bd0d5aa0",
+    "timestamp": "2026-03-17T04:51:46.957Z",
+    "source_draft_id": "d4aa789d-8519-4eaf-95a5-e6062eb5124a",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Coding used to mean wrestling with C++, managing memory and pointers closely tied to hardware. Then Python and JavaScript arrived, freeing developers from manual memory management. These high-level languages let programmers focus on what the program does, not how.\n\nWhen building a React app in vibe-coding, debugging still requires working within React itself, so understanding React is essential. However, for simpler tasks like granting webcam permission in the browser, JavaScript alone is enough—there’s no need to concern yourself with C++ or the inner workings of the browser engine.\n\nThis shows we need an abstraction layer—maybe a new language or software, that lets us build entirely through natural language or something similar. Writing and reading code directly should become obsolete.\n\nStill, some will always code. Complex backend systems won’t build themselves. And software engineering remains essential for hardware control in those systems. While most users may never touch code again, skilled coders will stay vital where real control matters.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "d4aa789d-8519-4eaf-95a5-e6062eb5124a",
+    "timestamp": "2026-03-17T04:46:45.477Z",
+    "source_draft_id": "773200ae-491b-4854-a170-9a46ce0e0e8c",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Coding used to mean wrestling with C++, managing memory and pointers closely tied to hardware. Then Python and JavaScript arrived, freeing developers from manual memory management. These high-level languages let programmers focus on what the program does, not how.\n\nIn vibe-coding with React, you still must debug in React. Without understanding it deeply, you’re stuck. But for simple tasks like webcam permission, JavaScript alone suffices—no need to worry about C++ or browser engine details.\n\nThis shows we need an abstraction layer—maybe a new language or software—that lets us build entirely through natural language or something similar. Writing and reading code directly should become obsolete.\n\nStill, some will always code. Complex backends won’t build themselves, and C++ remains essential for hardware control in demanding desktop apps. While most users may never touch code again, skilled coders will stay vital where real control matters.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "773200ae-491b-4854-a170-9a46ce0e0e8c",
+    "timestamp": "2026-03-17T04:45:16.385Z",
+    "source_draft_id": "9c3579ae-8eaf-4b6c-898c-41c79a32dd0e",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Back in the day, coding meant wrestling with C++. This language, so close to the hardware, demanded ruthless attention to memory management. You had to master pointers and track every byte meticulously. It was a grueling world where truly understanding the machine wasn’t optional—it was mandatory.\n\nThen thankfully, Python and JavaScript arrived, liberating developers from the nightmare of manual memory management. You no longer needed to be a C/C++ guru to build meaningful software. These high-level languages smartly handled the messy underbelly, finally letting programmers focus on what the program should do rather than how it did it—a massive leap forward that many still underestimate.\n\nTake vibe-coding with React apps as a perfect example. Even though you build your app in React, when something breaks, you’re stuck debugging in React. There’s no way around it. If you don’t understand React inside and out, you’re dead in the water. But for simpler tasks—like requesting webcam permission in the browser—JavaScript alone is enough. You don’t need to waste brainpower on C++ or the browser engine’s complexities, and frankly, you shouldn’t have to.\n\nThis glaring reality exposes an undeniable truth: we desperately need an abstraction layer that lets you operate entirely through a natural language interface or something equally revolutionary. Whether it’s a new programming language or a piece of software, this layer must enable building without ever writing code directly. The tedious act of reading or writing code as we know it is outdated and should be obsolete by now.\n\nThat said, let’s be brutally honest—some people will always have to code. Complex backend systems won’t magically build themselves. And for applications demanding tight hardware control, C++ remains absolutely irreplaceable. Some problems simply require that low-level precision, and no amount of abstraction will change that.\n\nSo while the average user might never touch code again—and good riddance—the dedicated coder will remain indispensable, working deep in the trenches where real control and power still lie.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "a93965ed-fe05-4470-8ff3-49aede332fdc",
+    "timestamp": "2026-03-17T04:45:11.861Z",
+    "source_draft_id": "8eb6be83-61a4-422a-b303-5c85aaacf66f",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Back in the day, coding meant wrestling with C++. This language, so close to the hardware, demanded ruthless attention to memory management. You had to master pointers and track every byte meticulously. It was a brutal rite of passage—understanding the machine wasn’t optional; it was the job.\n\nThen along came Python and JavaScript, high-level languages that mercifully lifted the burden of memory management off your shoulders. Suddenly, you didn’t have to be a C/C++ guru to create meaningful software. These languages smartly handled the messy underbelly, freeing you to focus on what the program should do rather than how it did it. Frankly, this was a game-changer.\n\nLook at vibe-coding with React apps. Even though you build your app in React, when something breaks, you’re forced to debug in React. There’s no escaping it. If you don’t understand React, you’re dead in the water. But for simpler browser tasks—like requesting webcam permission—JavaScript alone suffices. You don’t need to waste brainpower on C++ or the browser engine’s arcane details.\n\nThis glaring divide exposes an urgent need: an abstraction layer that lets you operate entirely through a natural language interface or something equally revolutionary. Whether it’s a new programming language or a piece of software, this layer must exist. In that future, the tedious act of reading or writing code as we know it will be obsolete.\n\nYet, let’s be clear—some people will always have to code. Complex backend systems won’t build themselves. And for applications demanding tight hardware control, C++ remains irreplaceable. Some problems simply require that low-level precision.\n\nSo while the average user might never see code again—and good riddance—the dedicated coder will still be entrenched in the trenches, doing the hard, indispensable work that machines and abstractions can’t touch.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "2103cf57-0d8c-44bf-bd67-c656e041ac62",
+    "timestamp": "2026-03-17T04:45:11.775Z",
+    "source_draft_id": "8eb6be83-61a4-422a-b303-5c85aaacf66f",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Coding used to mean working in C++, a language close to hardware requiring careful memory management and pointer knowledge. Then Python and JavaScript arrived, handling memory management so you didn’t need C/C++ expertise to build software.\n\nIn vibe-coding with React apps, you still must debug in React, so understanding it is essential. For simpler tasks like webcam permission in the browser, JavaScript suffices without concern for C++ or browser engine details.\n\nThis shows the need for an abstraction layer enabling operation entirely via natural language or similar. It could be a new language or software letting you build without writing code. In that future, no one would read or write code directly.\n\nStill, some will code—complex backend systems remain, and hardware control apps like Adobe Lightroom will continue using C++.\n\nWhile most won’t see code, dedicated coders will keep working where it matters.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "e9a1d1ca-87e7-420b-bddc-552fd9cde20c",
+    "timestamp": "2026-03-17T04:45:11.004Z",
+    "source_draft_id": "8eb6be83-61a4-422a-b303-5c85aaacf66f",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Back in the day, coding meant wrestling with C++. This language, so close to the hardware, demanded relentless attention to memory management. You had to master pointers and track every byte meticulously. It was a grueling era where truly understanding the machine wasn’t optional—it was mandatory.\n\nThen along came Python and JavaScript, high-level languages that finally liberated developers from the nightmare of manual memory management. Suddenly, you didn’t need to be a C/C++ guru to create powerful software. These languages smartly handled the messy underbelly, letting programmers focus on what the program should do rather than drowning in how it did it.\n\nLook at vibe-coding with React apps. Even if you build your app in React, when something breaks, you’re forced to debug in React. There’s no escaping it. If you don’t understand React deeply, you’re stuck. But for simpler tasks—like requesting webcam permission in the browser—JavaScript alone suffices. You don’t have to waste brainpower on C++ or the browser engine’s arcane details.\n\nThis glaring divide screams for a radical abstraction layer—one that lets you operate entirely through a natural language interface or something equally intuitive. Whether it’s a new programming language or a revolutionary piece of software, this layer must eliminate the need to write code directly. In that future, the archaic practice of reading or writing code as we know it will be obsolete.\n\nYet, let’s be clear: some people will always have to code. Complex backend systems won’t magically build themselves. And for applications demanding tight hardware control, C++ remains irreplaceable. Some problems simply require that low-level expertise.\n\nSo while the average user might never touch code again—and good riddance—the dedicated coder will persist, entrenched in the trenches where real complexity lives. That’s a reality we have to accept.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "9c3579ae-8eaf-4b6c-898c-41c79a32dd0e",
+    "timestamp": "2026-03-17T04:45:10.657Z",
+    "source_draft_id": "8eb6be83-61a4-422a-b303-5c85aaacf66f",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Back in the day, coding meant wrestling with C++. This language, so close to the hardware, demanded ruthless attention to memory management. You had to master pointers and track every byte meticulously. It was a grueling world where truly understanding the machine wasn’t optional—it was mandatory.\n\nThen along came Python and JavaScript, high-level languages that mercifully lifted the burden of memory management off your shoulders. Suddenly, you didn’t have to be a C/C++ guru to create meaningful software. These languages smartly handled the messy underbelly, freeing you to focus on what the program should do rather than how it did it.\n\nLook at vibe-coding with React apps. Even though you build your app in React, when something breaks, you’re forced to debug in React. There’s no escaping it. If you don’t understand React, you’re dead in the water. But for simpler tasks—like requesting webcam permission in the browser—JavaScript alone suffices. You don’t need to waste time worrying about C++ or the browser engine’s complexities.\n\nThis glaring reality exposes a critical need: an abstraction layer that lets you operate entirely through a natural language interface or something equally revolutionary. Whether it’s a new programming language or a piece of software, this layer must allow building without ever writing code directly. In that future, the tedious act of reading or writing code as we know it will be obsolete.\n\nYet, let’s be clear—some people will always have to code. Complex backend systems won’t magically build themselves. And for applications demanding tight hardware control, C++ remains irreplaceable. Some problems simply require that low-level precision.\n\nSo while the average user might never touch code again, the dedicated coder will remain indispensable, working deep in the trenches where real control and power lie.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "9ae2413a-a708-494a-9731-d2b62f4bdc32",
+    "timestamp": "2026-03-17T04:45:07.577Z",
+    "source_draft_id": "8eb6be83-61a4-422a-b303-5c85aaacf66f",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Back in the day, coding meant wrestling with C++. This language, so close to the hardware, demanded ruthless attention to memory management. You had to master pointers and track every byte meticulously. It was a world where truly understanding the machine wasn’t optional—it was mandatory.\n\nThen along came Python and JavaScript, high-level languages that finally liberated developers from the nightmare of manual memory management. Suddenly, being a C/C++ expert was no longer a prerequisite for building powerful software. These languages smartly handled the messy underbelly, letting programmers focus on what the program should do rather than how it did it.\n\nLook at vibe-coding with React apps. Even if you write your app in React, when things break, you absolutely must debug in React. Ignoring that reality is foolish. If you want to fix React problems, you have to understand React inside and out. But for simpler browser tasks—like requesting webcam permission—JavaScript alone suffices. You don’t need to waste brainpower on C++ or the browser engine’s complexities.\n\nThis glaring divide exposes a critical need: an abstraction layer that lets us operate entirely through natural language interfaces or something equally revolutionary. Whether it’s a new programming language or a piece of software, this layer must free us from the tyranny of code. Imagine a future where no one has to read or write code the way we do now—this isn’t just a dream, it’s an inevitability.\n\nThat said, let’s be clear: some people will always have to code. Complex backend systems won’t magically build themselves. And for applications demanding tight hardware control, C++ remains irreplaceable. Some problems simply require that low-level expertise—there’s no shortcut.\n\nSo while the average person might never touch code again, the dedicated coder will remain indispensable, working deep in the trenches where it truly matters. This isn’t just evolution; it’s a reckoning with what coding really means today and tomorrow.",
+    "avatar_used": null,
+    "format": "refined",
+    "length": null
+  },
+  {
+    "id": "8eb6be83-61a4-422a-b303-5c85aaacf66f",
+    "timestamp": "2026-03-17T04:42:18.413Z",
+    "braindump": "first we used to code in c++ which was closer to hardware (memory management, etc) but when python & javascript came along, we didn’t need to know c/c++ because memory management was taken care of in these high level languages. the coder didn’t have to understand memory management. \n\nbut with vibe-coding if i am building a react app, we still have to debug in react. you still need to understand react and needs to debug in react. For example if you’re building a web-cam permission in the browser, you can do that in javascript and don’t have to worry about c++ or things like how webcam access works in browser engine.  I think we need an abstraction layer where people can operate fully in natural language interface or something similar. this can either be a new programming language or a piece of software but it needs to happen. In that world, no one will have to ever read or write code directly. People building complicated backend systems will still need to like some people working on building complicated desktop apps like adobe lightroom still code in c++ to have more control over the hardware manipulation.",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware, involving memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary to debug React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will have to read or write code directly.",
+      "People building complicated backend systems will still need to code.",
+      "Some people building complicated desktop apps like Adobe Lightroom will still code in C++ for hardware control."
+    ],
+    "draft": "Back in the day, coding meant working in C++—a language close to the hardware that demanded careful memory management. You had to know your pointers and keep track of every byte. It was a different world, where understanding the machine was part of the job.\n\nThen came Python and JavaScript, high-level languages that took memory management off your plate. Suddenly, you didn’t need to be a C/C++ expert to build useful software. These languages handled the messy details, letting you focus on what the program should do rather than how it did it.\n\nTake vibe-coding with React apps as an example. Even though you write your app in React, when something breaks, you still have to debug in React. You can’t just ignore it. Understanding React is essential to fixing React problems. But for simpler tasks—like asking for webcam permission in the browser—JavaScript is enough. You don’t need to worry about C++ or the browser engine’s inner workings.\n\nThis points to a bigger need: an abstraction layer that lets you operate entirely through a natural language interface or something similar. Imagine a new programming language or software that lets you build without ever writing code directly. In that future, no one would have to read or write code the way we do now.\n\nOf course, some people will still need to code. Building complicated backend systems won’t go away. And for desktop apps that need close hardware control—think Adobe Lightroom—developers will keep using C++. Some things just require that low-level touch.\n\nSo while the average person might never see code again, the intentional moderate coder will still be there, working in the weeds where it counts.",
+    "avatar_used": "Paul Graham",
+    "format": "blog post",
+    "length": "medium"
+  },
+  {
+    "id": "74975a0d-1afb-4a5c-8435-b63015fe31f5",
+    "timestamp": "2026-03-17T04:25:45.235Z",
+    "braindump": "first we used to code in c++ which was closer to hardware (memory management, etc) but when python & javascript came along, we didn’t need to know c/c++ because memory management was taken care of in these high level languages. the coder didn’t have to understand memory management. \n\nbut with vibe-coding if i am building a react app, we still have to debug in react. you still need to understand react and needs to debug in react. For example if you’re building a web-cam permission in the browser, you can do that in javascript and don’t have to worry about c++ or things like how webcam access works in browser engine.  I think we need an abstraction layer where people can operate fully in natural language interface or something similar. this can either be a new programming language or a piece of software but it needs to happen. In that world, no one will have to ever read or write code directly. People building complicated backend systems will still need to like some people working on building complicated desktop apps like adobe lightroom still code in c++ to have more control over the hardware manipulation.",
+    "outline": [
+      "Initially, coding was done in C++ which was closer to hardware and involved memory management.",
+      "With the advent of Python and JavaScript, knowledge of C/C++ was less necessary because these high-level languages handled memory management.",
+      "In vibe-coding, when building a React app, debugging still needs to be done in React.",
+      "Understanding React is necessary for debugging React apps.",
+      "For tasks like webcam permission in the browser, JavaScript can be used without worrying about C++ or browser engine details.",
+      "There is a need for an abstraction layer allowing operation fully in natural language interface or something similar.",
+      "This abstraction layer could be a new programming language or a piece of software.",
+      "In that future, no one will need to read or write code directly.",
+      "People building complicated backend systems or complex desktop apps like Adobe Lightroom will still need to code in C++ for hardware control."
+    ],
+    "draft": "In the early days, coding was done in C++. This language was closer to the hardware and required careful memory management. Programmers had to handle details that are now mostly hidden.\n\nWith the rise of Python and JavaScript, knowing C or C++ became less essential. These high-level languages manage memory automatically, making development easier and faster.\n\nWhen working with vibe-coding and building a React app, debugging still happens within React itself. To fix issues, you need to understand how React works. This knowledge is necessary to navigate and solve problems in React applications.\n\nFor simpler tasks, like requesting webcam permission in a browser, JavaScript is enough. You don’t have to worry about C++ or the inner workings of the browser engine.\n\nThere is a growing need for an abstraction layer that lets people operate entirely through a natural language interface or something similar. This layer could take the form of a new programming language or a software tool.\n\nIn that future, no one will need to read or write code directly. Programming will become more accessible and intuitive.\n\nHowever, people building complicated backend systems or complex desktop applications like Adobe Lightroom will still need to code in C++. This is necessary for precise hardware control and performance.",
+    "avatar_used": null,
+    "format": "blog post",
+    "length": "medium"
+  }
+]
